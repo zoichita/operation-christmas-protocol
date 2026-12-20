@@ -111,7 +111,7 @@ const training=(()=>{
    const bg=images[needs[0]];
    if(bg)root.style.setProperty('--back','url("'+bg.src+'")');
    if(stage==='begin'){begin();return}
-   sound.ambient('facility');
+   sound.ambient(stage==='award'?'permission':'facility');
    screen(content());
    if(stage==='entry')load('hub');
    if(stage==='station')resources(station).forEach(load);

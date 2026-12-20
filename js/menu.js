@@ -65,7 +65,7 @@ function show(page){
  missions:['Missions',campaign.map(([name],i)=>action(i,`0${i+1} &nbsp; ${name}<em>${statusOf(i)}</em>`)).join('')],
  profile:['Player profile',`<small>Agent ${escapeText(player.name||'01')} / ${player.xp} XP</small><h3>Completed missions</h3>${list(campaign.slice(0,player.completed.length).map(m=>m[0]))}<h3>Achievements</h3>${list(player.achievements)}<h3>Inventory</h3>${inventory}`],
  manifest:['Delivery Manifest',`<small>NS–01 / Restricted</small><p>Issued to Agent ${escapeText(player.name)} on December 25.</p><p>Contents: Christmas presents<br>Destination: <mark>Classified</mark></p>${action('profile','← Profile')}`],
- settings:['Settings',action('sound','Sound effects <em>'+(player.muted?'Off':'On')+'</em>')+action('replay','Replay Opening Cinematic')+action('reset','Reset game')],
+ settings:['Settings',action('sound','Master sound <em>'+(player.muted?'Off':'On')+'</em>')+sound.settings()+action('replay','Replay Opening Cinematic')+action('reset','Reset game')],
  reset:['Reset game?',`<p>Erase your identity, mission progress, XP, achievements and inventory on this browser? Your sound preference will stay.</p>${action('settings','Cancel')}${action('erase','Erase progress')}`]
  };
  const n=Number(page);

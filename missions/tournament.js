@@ -84,7 +84,7 @@ const tournament=(()=>{
  }
  async function show(id){
    const token=++session;cleanup();run.stage=id;save();
-   root.className='scene-'+id;sound.ambient('arena');
+   root.className='scene-'+id;sound.ambient(['win','ceremony','award'].includes(id)?'permission':'arena');
    if(id==='pass'){page(screen(id));warm();return}
    const required=['arena'];
    if(id==='gate')required.push('gate');
@@ -139,10 +139,13 @@ const tournament=(()=>{
    }
  }
  function soundtrack(){
-   sound.ambient(paused||['intro','ascend','lost','won'].includes(game.mode)?'quiet':game.phase?'eclipse':game.spec.id);
+   sound.ambient(paused||game.mode==='lost'?'quiet':game.mode==='won'?'permission':
+     game.mode==='ascend'||game.awake>0?'ascend':game.phase?'eclipse':game.spec.id);
+   if(game.mode==='intro')sound.preload('ascend');
  }
  function update(){
    const g=game,p=g.hero,e=g.enemy;
+   if(g.mode==='fight'&&g.round===2)soundtrack();
    if(lastMode!==g.mode){
      lastMode=g.mode;input.clear();soundtrack();
      find('.deck').innerHTML=controls();

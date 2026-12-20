@@ -27,7 +27,7 @@ LastFile.games=(()=>{
  const symbol=n=>`<span style="color:${colors[n]}" aria-hidden="true">${glyphs[n]}</span> ${symbols[n]}`;
  const face=n=>`<i style="background-position:${(n+1)%2*100}% ${Math.floor((n+1)/2)*100}%"></i>${names[n]}`;
  function wheel(n,pair){
-   const selected=alphabet.indexOf(message[pair]);
+   const selected=pair;
    const angle=i=>i*360/26;
    function ring(r,offset){
      return [...alphabet].map((c,i)=>{
@@ -48,30 +48,72 @@ LastFile.games=(()=>{
     <circle r="86" fill="none" stroke="#68859b" stroke-dasharray="2 6"/>
     <g stroke="#a9d8ee" stroke-width="3" fill="none">${snow}</g>
     <circle r="9" fill="url(#brass6)"/>
-    <g fill="#321e0c">${ring(169,0)}</g><g fill="#fff3cd">${ring(125,n)}</g>
+    <g fill="#321e0c">${ring(169,0)}</g><g class="rotor6" fill="#fff3cd">${ring(125,n)}</g>
     <path transform="rotate(${angle(n)})" d="M-10 -88L0 -108 10 -88Z" fill="#df4951" stroke="#ffdaa0" stroke-width="2"/>`;
  }
  function cipher(p,b,main){
    const n=p.rotation;
    return `<div class="dispatch6">Five missions conquered.<br>Five artefacts recovered.<br>The number of your victories is the key.<br>Turn the wheel and uncover what remains hidden.</div>
-    <p>Turn the inner A clockwise by the key. Start at zero and count one step per letter.</p>
+    <p>Use your completed missions as the shift. Turn the inner ring or slide the key. Tap an outer letter to trace its match.</p>
     <div class="dial6"><div>
     <div class="legend6">Outer · Encrypted <span>Inner · Decoded</span></div>
-    <svg class="decoder" viewBox="-200 -200 400 400" aria-label="Drag to turn the inner alphabet">${wheel(n,p.pair)}</svg>
-    ${rowControls()}
-    </div><div>
-    <p>Tap a letter below. Find it on the outer ring, then read the inner letter directly beside it.</p>
-    <div class="code6">${[...message].map((c,j)=>b('pair:'+j,c,p.pair===j?'chosen':'')).join('')}</div>
-    <div class="pair6" role="status">${pairLabel(p)}</div>
-    <label>Decoded message<input id="answer6" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="7 letters"></label>
-    ${main('check','Confirm decryption')}</div></div>`;
-   function rowControls(){
-     return '<div class="line">'+b('left','↶ Left')+'<strong id="shift6">Shift '+n+'<br>A ↔ '+alphabet[n]+'</strong>'+b('right','Right ↷')+'</div>';
+    <svg class="decoder" viewBox="-200 -200 400 400" aria-label="Drag inner ring or tap outer alphabet">${wheel(n,p.outer)}</svg>
+    <div class="line">${b('left','↶ Left')}<strong id="shift6"></strong>${b('right','Right ↷')}</div>
+    <input id="key6" type="range" min="0" max="25" step="1" value="${n}" aria-label="Cipher shift">
+    </div><div class="messages6">
+    <small>Encrypted message</small>
+    <div class="code6">${[...message].map((c,j)=>b('pair:'+j,c)).join('')}</div>
+    <div class="pair6"></div><small>Decoded message</small>
+    <div class="result6" aria-live="polite"></div><div class="status6" role="status"></div>
+    ${main('check','CONFIRM LOCATION',n!==5)}</div></div>`;
+ }
+ function bindWheel(root,p,store,cue){
+   const svg=root.querySelector('.decoder'),slider=root.querySelector('#key6');
+   const keys=[...root.querySelectorAll('.code6 button')];
+   let drag;
+   function update(n,outer,initial=false){
+     const old=p.rotation;
+     p.rotation=(n+26)%26;p.outer=outer;
+     const decoded=decode(p.rotation),ok=p.rotation===5&&decoded===LastFile.places[4];
+     svg.innerHTML=wheel(p.rotation,outer);
+     const delta=(old-p.rotation+39)%26-13;
+     if(Math.abs(delta)===1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+       svg.querySelector('.rotor6').animate([{transform:'rotate('+delta*360/26+'deg)'},{transform:'rotate(0deg)'}],80);
+     }
+     slider.value=p.rotation;
+     root.querySelector('#shift6').innerHTML='Shift '+p.rotation+'<br>A ↔ '+alphabet[p.rotation];
+     root.querySelector('.pair6').textContent=outer>=0?alphabet[outer]+' → '+alphabet[(outer-p.rotation+26)%26]:'Tap a letter to trace a pair';
+     keys.forEach((k,j)=>k.classList.toggle('chosen',alphabet.indexOf(message[j])===outer));
+     root.querySelector('.result6').innerHTML=[...decoded].map((c,j)=>'<b class="'+(alphabet.indexOf(message[j])===outer?'lit':'')+'">'+c+'</b>').join('');
+     root.querySelector('.status6').textContent=ok?'TRANSMISSION DECRYPTED':'';
+     root.querySelector('[data-f=check]').disabled=!ok;
+     if(!initial){store();if(old!==p.rotation)cue()}
    }
+   update(p.rotation,Number.isInteger(p.outer)&&p.outer>=0&&p.outer<26?p.outer:-1,true);
+   slider.oninput=()=>update(+slider.value,p.outer);
+   root.querySelector('[data-f=left]').onclick=()=>update(p.rotation-1,p.outer);
+   root.querySelector('[data-f=right]').onclick=()=>update(p.rotation+1,p.outer);
+   keys.forEach((k,j)=>k.onclick=()=>update(p.rotation,alphabet.indexOf(message[j])));
+   const angle=(e,d)=>Math.atan2(e.clientX-d.x,d.y-e.clientY);
+   svg.onpointerdown=e=>{
+     if(!e.isPrimary||e.button!==0)return;
+     const b=svg.getBoundingClientRect();
+     const d={id:e.pointerId,x:b.left+b.width/2,y:b.top+b.height/2,start:p.rotation};
+     const r=Math.hypot(e.clientX-d.x,e.clientY-d.y)/b.width;
+     if(r>.5)return;
+     d.a=angle(e,d);
+     if(r>=.365){update(p.rotation,(Math.round(d.a*13/Math.PI)+26)%26);return}
+     if(r<.06)return;
+     svg.setPointerCapture(e.pointerId);drag=d;
+   };
+   svg.onpointermove=e=>{
+     if(!drag||drag.id!==e.pointerId)return;
+     const n=(drag.start+Math.round((angle(e,drag)-drag.a)*13/Math.PI)+26)%26;
+     if(n!==p.rotation)update(n,p.outer);
+   };
+   svg.onpointercancel=svg.onlostpointercapture=svg.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null};
  }
- function pairLabel(p){
-   return p.pair>=0?message[p.pair]+' → '+decode(p.rotation)[p.pair]:'Select a letter to inspect a pair';
- }
+
 
  function render(i,p,b,main){
    const t=p.tiles,seq=signals[p.round];
@@ -135,13 +177,11 @@ LastFile.games=(()=>{
       }
       if(i===3&&p.path.slice(1).map(j=>grid.join('')[j]).join('')===LastFile.places[i])return true;
       if(i===4){
-        if(p.rotation!==5)return 'Check the key and realign the inner A.';
-        if(p.answer.toUpperCase()===decode(p.rotation))return true;
-        return 'Check all seven letters from the inner ring.';
+        if(p.rotation===5&&decode(p.rotation)===LastFile.places[4])return true;
       }
       return 'Not quite. Adjust your answer and try again.';
    }
    return '';
  }
- return {pairLabel,wheel,init,valid,signals,symbol,render,act,decode,route,directions};
+ return {bindWheel,wheel,init,valid,signals,symbol,render,act,decode,route,directions};
 })();

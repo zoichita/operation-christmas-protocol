@@ -95,9 +95,11 @@ function packageDigest4(value){
    return [desk];
  }
  function music(){
-   sound.ambient(paused||stage==='dark'||stage==='film'&&frame>=5?'quiet':
-    ['permission','certificate','done','memories','large'].includes(stage)?'celebrate':
-    warm.includes(stage)&&stage!=='identity'?'promise':r.count>2?'sealed':'desk');
+   const cues={auth:'search',clue:'search',film:'reveal',identity:'reveal',dark:'reveal',
+     photo:'sweden',letter:'letter',full:'letter',wedding:'wedding',permission:'permission',
+     certificate:'certificate',large:'certificate',done:'certificate',memories:'sweden'};
+   sound.ambient(paused?'quiet':cues[stage]||'desk');
+   if(!paused&&stage==='identity')sound.preload('sweden');
  }
  const totals=()=>player.completed.length+'/6 MISSIONS · '+player.xp+'/600 XP\n'+r.count+'/5 TREASURES · '+D.items.filter(x=>player.inventory.includes(x)).length+'/5 ARTEFACTS';
  function content(){
@@ -158,8 +160,7 @@ function packageDigest4(value){
    const controls=paused?'':b('pause','Ⅱ Pause')+(practice?b('replays','Practice'):deskBack?b('desk','Desk'):b('exit','Exit'))+
      (stage==='puzzle'?b('hint','Hint'):r.finished&&stage!=='done'?b('done','End'):'')+b('mute',player.muted?'Sound off':'Sound on');
    root.innerHTML='<section><div class="bar6">'+controls+'</div><div class="page6" tabindex="-1">'+(note&&!paused?'<div role="alert">'+note+'</div>':'')+content()+'</div></section>';
-   const field=root.querySelector('#answer6');
-   if(field)field.value=puzzle.answer;
+   if(!paused&&stage==='puzzle'&&i===4)G.bindWheel(root,puzzle,()=>{if(!practice)save()},()=>sound.play('turn'));
    root.querySelector('.page6').focus({preventScroll:true});root.scrollTop=keep?scroll:0;
    music();if(cue&&!paused)sound.play(cue);
    if(paused)return;
@@ -196,64 +197,6 @@ function packageDigest4(value){
    }
    pulse();
  }
- root.addEventListener('input',e=>{
-   if(e.target.id!=='answer6')return;
-   puzzle.answer=e.target.value=e.target.value.replace(/[^a-z]/gi,'').toUpperCase().slice(0,7);
-   if(!practice)save();
- });
- root.addEventListener('keydown',e=>{
-   if(e.target.id==='answer6'&&e.key==='Enter'){
-     e.preventDefault();root.querySelector('[data-f=check]').click();
-   }
- });
- function revealField(){
-   const field=root.querySelector('#answer6');
-   if(field&&field===document.activeElement)field.scrollIntoView({block:'center'});
- }
- root.addEventListener('focusin',e=>{if(e.target.id==='answer6')requestAnimationFrame(revealField)});
- window.visualViewport?.addEventListener('resize',revealField);
- // Some touch browsers suppress the click immediately following a wheel drag.
- // Pair inspection is idempotent and never writes to the answer field.
- function inspectPair(button){
-   if(busy||paused||stage!=='puzzle'||i!==4)return;
-   const n=Number(button.dataset.f.split(':')[1]);
-   if(puzzle.pair===n)return;
-   puzzle.pair=n;
-   root.querySelector('.decoder').innerHTML=G.wheel(puzzle.rotation,n);
-   root.querySelector('.pair6').textContent=G.pairLabel(puzzle);
-   for(const el of root.querySelectorAll('.code6 button'))el.classList.toggle('chosen',el===button);
-   if(!practice)save();
- }
- root.addEventListener('pointerup',e=>{
-   const button=e.target.closest('.code6 button');
-   if(button&&e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)===button)inspectPair(button);
- });
- let drag=null;
- const bearing=(e,d)=>Math.atan2(e.clientY-d.y,e.clientX-d.x);
- root.addEventListener('pointerdown',e=>{
-   const svg=e.target.closest('.decoder');
-   if(!svg||!e.isPrimary||e.button!==0)return;
-   const box=svg.getBoundingClientRect();
-   const d={x:box.left+box.width/2,y:box.top+box.height/2,id:e.pointerId,svg,start:puzzle.rotation};
-   if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<box.width*.1)return;
-   svg.setPointerCapture(d.id);d.angle=bearing(e,d);drag=d;
- });
- root.addEventListener('pointermove',e=>{
-   const d=drag;
-   if(!d||d.id!==e.pointerId||!d.svg.isConnected||paused)return;
-   const steps=Math.round((bearing(e,d)-d.angle)*13/Math.PI);
-   const shift=(d.start+steps+26)%26;
-   if(shift===puzzle.rotation)return;
-   puzzle.rotation=shift;
-   d.svg.innerHTML=G.wheel(shift,puzzle.pair);
-   root.querySelector('#shift6').innerHTML='Shift '+shift+'<br>A ↔ '+String.fromCharCode(65+shift);
-   root.querySelector('.pair6').textContent=G.pairLabel(puzzle);
-   if(!practice)save();
- });
- for(const type of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(type,e=>{
-   if(drag?.id===e.pointerId)drag=null;
- });
-
  root.addEventListener('submit',async e=>{
    e.preventDefault();
    if(busy||paused||practice||stage!=='auth'||!r.solved||r.count!==i||i>=5)return;
@@ -299,7 +242,7 @@ function packageDigest4(value){
     case 'practice':if(!r.finished)return;practice=true;i=n;puzzle=G.init();puzzle.static=still();go('puzzle');return;
     case 'done':case 'replays':practice=false;i=r.count;puzzle=r.puzzle;go(key);return;
     case 'play':case 'slow':signal(key==='slow');return;
-    case 'pair':inspectPair(el);return;
+    case 'pair':case 'left':case 'right':return;
     case 'hint':puzzle.hints=Math.min(99,puzzle.hints+1);if(!practice)r.hintLog[i]=puzzle.hints;if(i===2&&puzzle.hints>=3)puzzle.static=true;go('puzzle');return;
     case 'radio':go('radio','link');return;
     default:

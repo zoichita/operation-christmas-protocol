@@ -18,6 +18,7 @@ const opening=(()=>{
  function frame(id,html){
    clear();
    layer.className=id;
+   sound.ambient(['connect','transmit','identity','welcome'].includes(id)?'opening':id==='complete'?'permission':'brief');
    scene.innerHTML=html;
    layer.scrollTop=0;
    scene.tabIndex=-1;
@@ -42,7 +43,7 @@ const opening=(()=>{
    ({identity,welcome,file,orders,reveal}[id]||identity)();
  }
  function home(){
-   clear();layer.hidden=true;scene.replaceChildren();
+   sound.ambient('menu');clear();layer.hidden=true;scene.replaceChildren();
    document.body.classList.remove('opening');
    $('main').inert=$('header').inert=false;
    render();$('.hero button').focus({preventScroll:true});

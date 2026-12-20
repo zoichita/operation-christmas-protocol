@@ -170,7 +170,7 @@ const investigation=(()=>{
    }
    if(c.stage==='study')preload('proof');
    if(c.stage==='object'&&ready())preload('cast');
-   sound.ambient(c.stage==='slip'?'quiet':'manor');
+   sound.ambient(c.stage==='slip'?'quiet':c.complete?'permission':'manor');
    const controls=drawer?btn('back','‹ Back')+(drawer==='thread'?btn('file','Case File'):btn('back','Close ×')):
      btn('exit','‹ Exit')+btn('file','Case File')+(hints[hintKey()]?btn('hint','Hint'):'');
    root.dataset.stage=c.stage;

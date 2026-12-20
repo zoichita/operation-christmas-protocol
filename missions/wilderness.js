@@ -136,7 +136,7 @@ const wilderness=(()=>{
    }
  }
  function music(){
-   sound.ambient(paused?'quiet':r.stage==='wolf'?'fang':r.stage==='final'?'polar':['polar','flurry','gale','hearth'][r.phase]);
+   sound.ambient(paused?'quiet':r.stage==='award'?'permission':r.stage==='wolf'?'fang':r.stage==='final'?'polar':['polar','flurry','gale','hearth'][r.phase]);
  }
  function saveRun(){r.weather=r.phase;save()}
  async function draw(cue='tap',keep=false){
