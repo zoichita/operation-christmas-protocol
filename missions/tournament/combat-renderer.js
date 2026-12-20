@@ -38,7 +38,7 @@ Frost.View=class{
    case 'dodge':return 8;
    case 'charge':return Math.floor(f.age*3)%2?10:15;
    case 'guard':return 7;
-   case 'attack':return f.age<f.action.start?(f.move>2?15:14):f.age<f.action.start+f.action.active+.09?f.action.pose:1;
+   case 'attack':return f.age<f.action.start?(f.move>2?15:14):f.age<f.action.start+f.action.active+(f.move===1?.17:.09)?f.action.pose:1;
    case 'wind':return f.kind==='special'?15:14;
    case 'strike':return f.kind==='special'&&g.round!==0?11:f.kind==='heavy'?6:4+f.hits%2;
    }
@@ -51,11 +51,21 @@ Frost.View=class{
    const boosting=asc||f.state==='charge'||f.state==='wind'||cell===11||(!p&&g.phase)||awake;
    const pulse=this.reduced?0:Math.sin(g.time*6);
    const edge=Math.min(f.x,800-f.x);
-   const size=Math.min(this.size*(p?1:g.round===1?1.12:1),edge*2.28);
+   const size=Math.min(this.size*(p?1:g.round===1?1.12:1),edge*2);
    const x=f.x,y=this.floor;
    c.save();c.translate(x,y);c.scale(f.dir*size/260,size/260);
    c.fillStyle='#061220b0';c.beginPath();c.ellipse(0,0,87,14,0,0,Math.PI*2);c.fill();
    this.glow(0,-105,boosting?190+8*pulse:125,tint,boosting?.82:.27);
+   if(f.state==='charge'){
+     c.save();
+     c.strokeStyle='#98eeff';c.lineWidth=4;
+     for(let i=0;i<2;i++){
+       const t=(i*.5+(this.reduced?.15:g.time*1.35))%1;
+       c.globalAlpha=.85*(1-t);c.beginPath();
+       c.ellipse(0,-110,74+t*36,116+t*27,0,0,Math.PI*2);c.stroke();
+     }
+     c.restore();
+   }
    if(boosting){
      for(let i=0;i<18;i++){
        const t=(i*.373+(this.reduced?0:g.time*.94))%1;
@@ -68,6 +78,12 @@ Frost.View=class{
    }
    const shift=cell===4?19:cell===6?30:cell===5?16:0;
    this.sprite(p,cell,shift,cell===0?pulse*1.6:0);
+   if(p&&cell===5&&!this.reduced){
+     // Trace the sweep of the raised boot during the roundhouse.
+     c.save();c.globalAlpha=Math.max(0,1-(f.age-f.action.start)*3);
+     c.strokeStyle='#ffe2a1';c.lineWidth=6;c.beginPath();
+     c.arc(-30,-159,167,-.26,.72);c.stroke();c.restore();
+   }
    if(awake&&cell===0)this.glow(37,-198,7,'#aaffef',.9);
    if(asc||cell===10||f.state==='charge'){
      for(let i=0;i<8;i++){
@@ -125,7 +141,7 @@ Frost.View=class{
    this.actor(g.enemy);
    const casting=g.hero.state==='attack'&&g.hero.move>2&&g.hero.age<g.hero.action.start;
    if((transform||casting)&&!this.reduced){
-     const zoom=1+(transform?Math.sin(Math.PI*g.clock/4.5)*.49:Math.sin(Math.PI*g.hero.age/g.hero.action.start)*.09);
+     const zoom=Math.min(h*.74/this.size,g.hero.x*2/this.size,1+(transform?Math.sin(Math.PI*g.clock/4.5)*.49:Math.sin(Math.PI*g.hero.age/g.hero.action.start)*.09));
      c.translate(g.hero.x,this.floor);c.scale(zoom,zoom);c.translate(-g.hero.x,-this.floor);
    }
    for(let i=0;i<46;i++){

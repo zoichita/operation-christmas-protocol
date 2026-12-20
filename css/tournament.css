@@ -78,3 +78,64 @@ body.in-arena{overflow:hidden}
  #arena .banner{padding:4px}
 }
 @media(prefers-reduced-motion:reduce){#arena *{animation:none!important}}
+
+/* The ring is mounted only during combat. Leave story and pause pages scrollable. */
+#arena:has(.ring){overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#arena .ring{min-height:0;grid-template-rows:auto minmax(0,1fr) auto auto}
+#arena .ring:not(:has(.break:not([hidden]))){touch-action:none}
+#arena .pad [data-key=charge].charging{color:#d8f6ff;border-color:#94ebff;box-shadow:inset 0 0 22px #36bcff88}
+#arena .pad .strike.link{border-color:white;box-shadow:inset 0 0 10px #fff9,0 0 9px #ffcd7899}
+@media (orientation:landscape) and (max-height:650px), (orientation:landscape) and (max-width:1100px) and (pointer:coarse){
+ #arena:has(.ring){--bar:clamp(36px,11dvh,48px)}
+ #arena:has(.ring) .atop{position:relative;padding-inline:12px}
+ #arena:has(.ring) .atop button{min-height:100%;padding-block:0}
+ #arena .ring{max-width:1200px;grid-template-columns:65% 35%;grid-template-rows:auto minmax(0,1fr) auto}
+ #arena .duo{padding:3px 10px 5px;gap:6%}
+ #arena .duo b{font-size:clamp(12px,3.8dvh,16px);margin-bottom:2px}
+ #arena .hp,#arena .ki{height:clamp(13px,3.9dvh,17px)}
+ #arena .ki{margin-top:2px}
+ #arena .duo span{font-size:11px;line-height:1}
+ #arena .field{grid-area:2/1;min-width:0}
+ #arena .banner{font-size:clamp(11px,3dvh,14px);padding:2px 6px;top:2%;letter-spacing:.4px}
+ #arena .callout{grid-area:3/1;min-height:30px;font-size:clamp(12px,3.5dvh,15px);padding:4px;line-height:1.15}
+ #arena .deck{grid-area:1/2/4/3;min-height:0;padding:clamp(5px,1.6dvh,12px);border-left:1px solid var(--line);font-size:clamp(13px,3.8dvh,17px);line-height:1.15}
+ #arena .deck button{max-width:100%;font-size:clamp(13px,3.7dvh,17px);padding:4px;margin:4px auto;min-height:40px}
+ #arena .deck h2{font-size:clamp(20px,4vw,36px);overflow-wrap:anywhere}
+ /* Keep the cinematic prompts in their own panel. Split only live controls. */
+ #arena .ring:has(.pad){
+   --wing:max(104px,19.5%);
+   --gap:clamp(4px,1.6dvh,10px);
+   grid-template-columns:var(--wing) minmax(0,1fr) var(--wing);
+ }
+ #arena .ring:has(.pad) .duo{grid-area:1/2}
+ #arena .ring:has(.pad) .field{grid-area:2/2}
+ #arena .ring:has(.pad) .callout{grid-area:3/2}
+ #arena .deck:has(.pad){grid-area:1/1/4/4;pointer-events:none;background:none;border:0;padding:0}
+ #arena .pad{
+   height:100%;gap:0;position:relative;
+   grid-template-columns:var(--wing) 1fr var(--wing);
+   grid-template-rows:1.55fr repeat(3,minmax(0,1fr));
+ }
+ #arena .pad:before,#arena .pad:after{
+   content:"";grid-area:1/1/5/2;
+   background:linear-gradient(155deg,#152941,#070e19);border-inline:1px solid var(--line)
+ }
+ #arena .pad:after{grid-column:3}
+ #arena .pad button{
+   grid-column:3;z-index:1;pointer-events:auto;
+   margin:calc(var(--gap)/2);padding:1px;min-height:0;min-width:0;
+   font-size:clamp(13px,1.85vw,18px)
+ }
+ #arena .pad .strike{grid-row:1;font-size:clamp(17px,2.4vw,25px);letter-spacing:.5px}
+ #arena .pad [data-key=guard]{grid-row:2}
+ #arena .pad :is(.awake,[data-arena=skip]){grid-row:3}
+ #arena .pad .special{grid-row:4}
+ #arena .pad :is([data-key=left],[data-key=right],[data-key=charge],[data-key=dodge]){
+   position:absolute;grid-area:auto;left:0;top:0;
+   width:calc(var(--wing) - var(--gap));height:calc(100% / 3 - var(--gap))
+ }
+ #arena .pad button:nth-child(-n+2){width:calc(var(--wing) / 2 - var(--gap));font-size:24px}
+ #arena .pad [data-key=right]{left:calc(var(--wing) / 2)}
+ #arena .pad [data-key=charge]{top:calc(100% / 3)}
+ #arena .pad [data-key=dodge]{top:calc(200% / 3)}
+}

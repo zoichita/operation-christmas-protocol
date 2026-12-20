@@ -19,9 +19,15 @@ Frost.bind=(root,game,pause,active)=>{
  listen(root,'pointerdown',e=>{
    const b=e.target.closest('[data-key]');
    if(!b||e.button!==0)return;
-   e.preventDefault();b.setPointerCapture(e.pointerId);press(e.pointerId,b.dataset.key);
+   if(b.disabled||!active())return;
+   e.preventDefault();
+   // Window release listeners also cover browsers that refuse capture.
+   if(b.hasPointerCapture?.(e.pointerId)===false){
+     try{b.setPointerCapture(e.pointerId)}catch{}
+   }
+   press(e.pointerId,b.dataset.key);
  });
- for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(root,type,e=>release(e.pointerId));
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(window,type,e=>release(e.pointerId));
  listen(root,'click',e=>{
    const b=e.target.closest('[data-key]');
    if(e.detail===0&&b){press('accessible',b.dataset.key);release('accessible')}
@@ -34,6 +40,10 @@ Frost.bind=(root,game,pause,active)=>{
  });
  listen(window,'keyup',e=>release(e.key.toLowerCase()));
  listen(window,'blur',pause);
+ const orientation=matchMedia('(orientation: landscape)');
+ listen(orientation,'change',clear);
+ listen(window,'orientationchange',clear);
+ listen(window,'pointerout',e=>{if(!e.relatedTarget&&e.pointerType==='mouse')release(e.pointerId)});
  listen(document,'visibilitychange',()=>{if(document.hidden)pause()});
  listen(window,'pagehide',pause);
  listen(root,'contextmenu',e=>{if(e.target.closest('[data-key]'))e.preventDefault()});

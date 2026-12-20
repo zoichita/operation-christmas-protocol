@@ -48,8 +48,8 @@ Frost.Duel=class{
    if(p.state==='attack'){
      if(key==='guard'&&p.age>p.action.start){this.set(p,'guard');this.buffer=0;return}
      if(key==='attack'&&p.move<2){
-       if(p.age<p.action.end-.24)p.rushed=true;
-       else if(!p.rushed)this.buffer=.26;
+       // Ignore premature taps. Queue one follow-up from the impact frame.
+       if(p.spent&&!this.buffer)this.buffer=p.action.end-p.age+2*Frost.step;
      }
      return;
    }
@@ -59,12 +59,12 @@ Frost.Duel=class{
    }
    if(key==='attack'||key==='special'){
      if(key==='special'&&p.energy<this.cost){this.say('Need '+this.cost+' energy');return}
-     this.startMove(key==='attack'?(this.link>0&&!p.rushed?this.combo%3:0):this.awake?4:3);
+     this.startMove(key==='attack'?(this.link>0?this.combo%3:0):this.awake?4:3);
    }
  }
  startMove(index){
    const p=this.hero;
-   p.rushed=false;p.move=index;p.action=Frost.moves[index];p.spent=false;
+   p.move=index;p.action=Frost.moves[index];p.spent=false;
    p.bonus=this.counter>0;this.counter=0;this.buffer=0;
    if(p.action.cost){p.energy-=p.action.cost;this.say(p.action.name);this.fx(index===4?'aurora':'frost')}
    else this.fx('swing');
@@ -107,7 +107,7 @@ Frost.Duel=class{
    }else this.fx('block');
    if(basic&&!guard){
      this.energy(4);this.combo=this.hero.move+1;this.link=.74;
-     if(this.combo>=2)this.say(this.combo===3?'3 hit combo · Perfect combo':'2 hit combo');
+     this.say(['Quick punch · Tap Attack','Roundhouse kick · Tap Attack','3 hits · Finishing strike'][this.combo-1],this.combo===3?1:.74);
      if(this.combo===3)this.fx('combo');
      if(this.training&&this.lesson===1)this.lesson=2;
      if(this.training&&this.lesson===2&&this.combo===3){this.lesson=3;this.set(e,'idle')}

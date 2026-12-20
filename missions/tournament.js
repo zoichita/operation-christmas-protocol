@@ -11,7 +11,7 @@ const tournament=(()=>{
  const title=(k,h)=>`<div class="over">${k}</div><h2>${h}</h2>`;
  const portrait=i=>`<div class="face" style="background-image:url(${path}faces.webp);background-position:${i%2*100}% ${Math.floor(i/2)*100}%"></div>`;
  const guide=`<div class="guide"><b>Move · A / D or ← →</b>Close the gap. A strike must reach its target.
- <b>Attack · J</b>Tap in rhythm, about half a second apart. Punch, kick, rising strike. Rapid taps break your chain.
+ <b>Attack · J</b>Tap in rhythm, about half a second apart. Punch, kick, rising strike. Tap again as each strike lands.
  <b>Guard · K &nbsp; / &nbsp; Dodge · L</b>Hold Guard or tap Dodge just before impact. Attack during the gold counter window for extra reach and power.
  <b>Charge · I &nbsp; / &nbsp; Special · O</b>Hold to gather energy. Spend 50 to launch Frost Breaker. Meet a rival wave with yours for a clash.
  <b>Awaken · U</b>When prompted, hold for two seconds or use the one-tap option. Spend 75 on Aurora Breaker. Hold or tap Space in a clash.
@@ -160,12 +160,17 @@ const tournament=(()=>{
    let message='',banner='';
    if(g.mode==='fight'){
      if(g.training)message=(g.lesson+1)+'/6 · '+Frost.drills[g.lesson];
-     else message=g.ttl?g.notice:g.counter?'Counter now · Attack':p.state==='charge'?'Charging energy':g.distance>158?'Close the gap or charge':'Attack in rhythm';
+     else message=p.state==='charge'?'Charging · '+Math.floor(p.energy)+' / 100':g.ttl?g.notice:g.counter?'Counter now · Attack':g.distance>158?'Close the gap or charge':'Attack in rhythm';
      if(g.warning)banner=g.warning+' · '+Math.max(.1,e.delay-e.age).toFixed(1)+'s';
      else if(g.counter)banner='Counter now';
      else if(g.awake)banner='Ascension · '+Math.ceil(g.awake)+'s';
      else if(g.phase)banner='Eclipse form';
      else if(g.ttl&&g.training)banner=g.notice;
+     const charge=find('[data-key=charge]');
+     charge.classList.toggle('charging',p.state==='charge');
+     charge.classList.toggle('pressed',g.held.has('charge'));
+     text(charge,p.state==='charge'?'Charging':p.energy>=100?'Full':'Charge');
+     find('.strike').classList.toggle('link',g.link>0&&g.combo<3&&!g.buffer);
      const special=find('.special');
      text(special,(g.awake?'Aurora':'Special')+' '+g.cost);
      special.classList.toggle('lit',p.energy>=g.cost);
