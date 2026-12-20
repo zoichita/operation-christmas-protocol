@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530">
+<defs>
+ <linearGradient id="navy" x2="1" y2="1"><stop stop-color="#183344"/><stop offset="1" stop-color="#071220"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#c5924f"/><stop offset=".5" stop-color="#fff3ba"/><stop offset="1" stop-color="#d5aa60"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" fill="none" stroke="#7ee0ee" opacity=".14"/></pattern>
+</defs>
+<rect width="760" height="530" rx="8" fill="url(#navy)"/>
+<rect x="14" y="14" width="732" height="502" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<rect x="40" y="170" width="680" height="154" fill="url(#grid)"/>
+<path d="M40 251H185L213 231 233 264 265 202 303 287 338 241 364 251 395 251 433 185 468 302 508 227 536 259 554 251H720" stroke="#80eedf" fill="none" stroke-width="6"/>
+<g text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif">
+<text x="380" y="70" font-size="24" letter-spacing="3">CLASSIFIED   /   NORTHSTAR</text>
+<text x="380" y="143" font-size="53">TRAINING CADENCE</text>
+<text x="380" y="374" font-size="31">PHYSICAL CONDITIONING PROTOCOL</text>
+<text x="380" y="415" font-size="26">POWER. PRECISION. DISCIPLINE.</text>
+<text x="380" y="477" font-size="24">ACCESS AUTHORISED FOR MISSION 04</text>
+</g></svg>

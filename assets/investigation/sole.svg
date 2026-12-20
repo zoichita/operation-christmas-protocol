@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 400">
+<defs><linearGradient id="rubber"><stop stop-color="#655242"/><stop offset=".5" stop-color="#1b1b20"/><stop offset="1" stop-color="#584c40"/></linearGradient>
+<path id="lug" d="M18 0L45 8 80 -2 117 10 162 -2V18L117 30 80 17 45 28 18 20Z"/>
+<clipPath id="cut"><path d="M0 0H180V110L128 139 180 162V400H0Z"/></clipPath></defs>
+<g clip-path="url(#cut)"><path d="M26 40 Q82 -22 141 25C194 79 168 166 149 224L155 342Q145 408 47 383Q14 367 25 297L24 221Q-15 119 26 40" fill="url(#rubber)" stroke="#cead77" stroke-width="7"/>
+<g fill="#0c1015" stroke="#998779" stroke-width="2"><use href="#lug" y="50"/><use href="#lug" y="90"/><use href="#lug" y="130"/><use href="#lug" y="170"/><use href="#lug" y="210"/><use href="#lug" y="290"/><use href="#lug" y="330"/></g></g><path d="M176 111L128 139 176 161Z" fill="#e8995355" stroke="#ffd99f" stroke-dasharray="4 3" stroke-width="3"/></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 520">
+<defs>
+<linearGradient id="hide"><stop stop-color="#060d17"/><stop offset=".08" stop-color="#213142"/><stop offset=".23" stop-color="#39526a"/><stop offset=".4" stop-color="#172336"/><stop offset=".75" stop-color="#090e1b"/><stop offset=".95" stop-color="#23364c"/><stop offset="1" stop-color="#71bef5"/></linearGradient>
+<linearGradient id="brass"><stop stop-color="#855531"/><stop offset=".2" stop-color="#ffe2a0"/><stop offset=".45" stop-color="#c88e4c"/><stop offset=".82" stop-color="#7e4221"/><stop offset="1" stop-color="#efb765"/></linearGradient>
+<pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M0 10 10 0 21 10 10 21Z" stroke="#90b1cc" fill="none" opacity=".14"/></pattern></defs>
+<path d="M17 136 85 0 155 136M85 130V0" fill="none" stroke="#111621" stroke-width="11"/><path d="M17 136 85 0 155 136M85 130V0" fill="none" stroke="url(#brass)" stroke-width="7" stroke-dasharray="10 3"/>
+<rect x="7" y="118" width="156" height="393" rx="38" fill="url(#hide)" stroke="#070e19" stroke-width="5"/>
+<rect x="9" y="170" width="152" height="301" fill="url(#grid)"/>
+<path d="M7 155Q85 142 163 155M7 469Q85 483 163 469" fill="none" stroke="url(#brass)" stroke-width="22"/>
+<path d="M9 180Q85 168 160 180M9 445Q85 457 160 445" fill="none" stroke="#deb278" stroke-dasharray="4 4" stroke-width="3"/>
+<circle cx="85" cy="279" r="52" fill="#0c1525" stroke="url(#brass)" stroke-width="3"/>
+<path d="M85 222 94 269 133 254 101 283 130 302 92 295 85 335 78 295 40 302 69 283 37 254 76 269Z" fill="url(#brass)"/>
+<text x="85" y="365" fill="#d5b47b" font-family="serif" text-anchor="middle" font-size="17">NORTHSTAR</text></svg>

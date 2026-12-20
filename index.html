@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation: Christmas Protocol</title>
+<link rel="stylesheet" href="css/main.css">
+<script defer src="js/campaign.js"></script>
+<link rel="stylesheet" href="css/opening.css">
+<script defer src="js/audio.js"></script>
+<script defer src="js/menu.js"></script>
+<script defer src="missions/briefing.js"></script>
+<link rel="stylesheet" href="css/investigation.css">
+<script defer src="missions/investigation-data.js"></script>
+<script defer src="missions/investigation.js"></script>
+<link rel="stylesheet" href="css/tournament.css">
+<script defer src="missions/tournament-data.js"></script>
+<script defer src="missions/tournament/enemy-ai.js"></script>
+<script defer src="missions/tournament/combat-engine.js"></script>
+<script defer src="missions/tournament/combat-renderer.js"></script>
+<script defer src="missions/tournament/combat-input.js"></script>
+<script defer src="missions/tournament.js"></script>
+<link rel="stylesheet" href="css/training.css">
+<link rel="stylesheet" href="css/wilderness.css">
+<script defer src="missions/training-data.js"></script>
+<script defer src="missions/training/protocols.js"></script>
+<script defer src="missions/training/visuals.js"></script>
+<script defer src="missions/training.js"></script>
+<script defer src="missions/wilderness-data.js"></script>
+<script defer src="missions/wilderness/survival.js"></script>
+<script defer src="missions/wilderness.js"></script>
+<link rel="stylesheet" href="css/treasure-hunt.css">
+<script defer src="missions/final/validators.js"></script>
+<script defer src="missions/final/story.js"></script>
+<script defer src="missions/final/puzzles.js"></script>
+<script defer src="missions/final/certificate.js"></script>
+<script defer src="missions/final/finale.js"></script>
+<script defer src="missions/treasure-hunt.js"></script>
+</head>
+<body class="opening">
+<section id="opening" aria-label="Opening cinematic">
+<div id="tools"><button id="volume"></button></div>
+<div id="scene"></div>
+</section>
+<div id="snow" aria-hidden="true"></div>
+<header>
+<div class="brand"><i data-icon="star"></i> Northstar</div>
+<nav aria-label="Main"><button aria-current="page" data-go="home">Home</button><button data-go="missions">Missions</button><button data-go="profile">Profile</button></nav>
+<div class="controls"><button id="audio"></button><button data-go="settings" aria-label="Settings"><i data-icon="gear"></i></button></div>
+</header>
+<main>
+<section class="hero">
+<h1><small>Operation:</small>Christmas<br>Protocol</h1>
+<p>Someone has hidden your Christmas presents.<br>Follow the clues and bring them home.</p>
+<button class="gold" data-go="brief"><i data-icon="play"></i> Mission briefing <span>›</span></button>
+</section>
+<section class="track" aria-label="Mission progress">
+<div class="caption">Mission progress <b id="count"></b></div>
+<div id="path"></div>
+</section>
+</main>
+<dialog aria-labelledby="heading"><button class="close" aria-label="Close" data-go="home">×</button><div id="panel"></div></dialog>
+<output role="status"></output>
+<dialog id="case" aria-label="The Perfect Lie"></dialog>
+<dialog id="arena" aria-label="The Frost Arena"></dialog>
+<dialog id="hunt" aria-label="The Final Five"></dialog>
+<dialog id="wild" aria-label="The Frozen Frontier"></dialog>
+<dialog id="training" aria-label="Project Limit Break"></dialog>
+</body></html>
+

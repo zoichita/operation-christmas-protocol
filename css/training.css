@@ -1,0 +1,91 @@
+body.in-training{overflow:hidden}
+#training{--ice:#a6e3ff;--mint:#65e5b6;--gold:#ffda90;--line:#bddcff40;--bar:48px;inset:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(#071526d9,#060e1af5),var(--back,none) center/cover,#080f1b;color:#f8f6ef;text-align:center;overflow:auto;overscroll-behavior:contain;animation:none;overflow-wrap:anywhere}
+#training button{min-height:46px;color:var(--gold);font:600 15px/1.3 Arial;touch-action:manipulation}
+#training button:focus-visible{outline:3px solid white;outline-offset:-3px}
+#training button:active{filter:brightness(1.4)}
+#training .gymbar{position:sticky;top:0;z-index:5;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 max(6px,calc(50% - 340px));background:#080f1bf5;border-bottom:1px solid var(--line)}
+#training .gymbar span,#training .kicker,#training .training-title{text-transform:uppercase;letter-spacing:1.7px;font:bold 12px/1.6 Arial;color:var(--gold)}
+#training .gymbar button{font-size:14px;min-width:52px}
+#training .gymbar svg{margin:auto}
+#training .gym-page,#training .session{outline:none;margin:auto;width:min(92%,520px)}
+#training .gym-page{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100% - var(--bar));padding:20px 0;animation:gEnter .35s ease-out both}
+#training h2{margin:8px 0 16px;font:clamp(29px,7vw,46px)/1.07 Georgia;text-shadow:0 3px 12px #000;text-wrap:balance}
+#training p{margin:12px auto;font:17px/1.5 Arial;color:#e3edff}
+#training .lead{font:23px Georgia;color:var(--gold)}
+#training .illustration{display:block;width:min(100%,45svh);margin:8px auto 16px;box-shadow:0 12px 30px #0007;border:1px solid #d5b47b8a}
+#training .reader{display:flex;align-items:center;text-align:left;width:100%;gap:16px;border-block:1px solid var(--line);font-size:14px;color:var(--mint);line-height:1.6;padding:10px 0}
+#training .reader img{width:26%;margin:0}
+#training .cta{display:block;width:min(100%,410px);margin:14px auto 6px;padding:14px 8px;letter-spacing:.6px;color:#101927;background:linear-gradient(115deg,#ffe6ab,#d7a65a);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#training .vault{width:min(100%,50svh);aspect-ratio:1;display:flex;overflow:hidden;background-size:cover;margin:0 auto 20px}
+#training .vault i{width:50%;background:var(--door) left center/200% 100%;animation:gDoor 2.2s .75s both}
+#training .vault i+i{background-position:right;--shift:100%}
+#training .transcript{white-space:pre-line;text-align:left;font:18px/1.4 Georgia;padding:18px;border-block:1px solid #d5b47b99;background:#080f1bd9}
+#training .station{display:grid;grid-template-columns:36px 1fr auto;gap:6px;align-items:center;text-align:left;color:#99aac2;font:20px Georgia;border-bottom:1px solid var(--line);width:100%;padding:14px 8px}
+#training .station span,#training .station b{font:bold 13px monospace}
+#training .station small{display:block;font:13px Arial;color:inherit;letter-spacing:.2px;text-transform:none;margin-top:5px}
+#training .ready{color:var(--gold);background:linear-gradient(90deg,#d5b47b33,transparent);border-left:3px solid var(--gold)}
+#training[data-screen=hub] .illustration{width:min(100%,37svh)}
+#training .gym-load{position:fixed;inset:auto 0 0;background:#080f1b;padding:18px;text-align:center;color:#ffde9a;z-index:8}
+#training .session{position:relative;display:grid;grid-template-rows:auto auto minmax(100px,1fr) auto;height:calc(100% - var(--bar));width:min(100%,640px);background:#080f1b;user-select:none;-webkit-user-select:none}
+#training .training-title{padding:9px 0 3px;color:var(--ice)}
+#training .readout{display:flex;align-items:center;justify-content:space-between;padding:5px 12px 11px;font:bold clamp(12px,3.55vw,16px) Arial}
+#training .readout b{color:var(--gold)}
+#training .readout .clock,#training .readout .energy{color:var(--mint)}
+#training canvas{display:block;width:100%;height:100%;min-height:0}
+#training .panel{background:linear-gradient(#172d44,#060c15);padding:12px 14px;border-top:1px solid #d5b47b70}
+#training [data-play]{touch-action:none;transition:none;-webkit-touch-callout:none}
+#training .response{color:var(--gold);text-transform:uppercase;letter-spacing:1px;display:grid;place-items:center;min-height:40px;font:bold clamp(13px,3.5vw,17px) Arial}
+#training .banter{color:#d7e3ef;min-height:39px;font:italic 16px/1.2 Georgia}
+#training .meter{height:36px;position:relative;margin:10px 8px 15px;background:repeating-linear-gradient(45deg,#833f50 0 4px,#672e3f 4px 8px);border:1px solid #e7d4be}
+#training .meter i{position:absolute;height:100%;left:50%;transform:translateX(-50%);border-inline:1px solid #fff9}
+#training .meter i:first-child{width:calc(var(--good) + 28%);background:repeating-linear-gradient(90deg,#5882a2 0 2px,#264667 2px 6px)}
+#training .meter i:nth-child(2){width:var(--good);background:#3fa782}
+#training .meter i:nth-child(3){width:var(--perfect);background:#f8c662}
+#training .meter i:nth-child(3):after{content:'★';color:#714522;line-height:33px}
+#training .needle{position:absolute;top:-8px;bottom:-8px;width:5px;transform:translateX(-50%);background:white;box-shadow:0 0 8px #030d1c,0 0 3px #010811}
+#training .legend{font-size:13px;color:#e2eefc}
+#training .press{font-size:19px;text-transform:uppercase;margin:4px auto 12px;min-height:56px}
+#training .press:disabled{background:#324965;color:#b8d5ef}
+#training .reflex .panel{padding-top:2px}
+#training .machine{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3%;width:min(100%,46svh,410px);aspect-ratio:1;margin:auto;padding:3%;background:linear-gradient(135deg,#40526a,#0d182a 45%,#34465b);border:1px solid #8da3b8;box-shadow:inset 0 0 0 5px #0e1625;border-radius:20px}
+#training .sensor{position:relative;isolation:isolate;border-radius:50%;background:conic-gradient(var(--tint) var(--life,360deg),#122337 0deg);color:var(--tint);box-shadow:0 0 12px var(--tint);font:bold clamp(30px,6svh,60px) Arial}
+#training .sensor:before{content:'';position:absolute;inset:6%;border-radius:50%;z-index:-1;background:radial-gradient(#09192b 5%,#0d1e30 40%,var(--tint) 160%);border:2px solid #091528}
+#training [data-type=off]{--tint:#475e77;font-size:17px;box-shadow:0 3px 6px #000b}
+#training [data-type=normal]{--tint:#65e5b6}
+#training [data-type=decoy]{--tint:#ff7381}
+#training [data-type=gold]{--tint:#ffdc76}
+#training [data-type=double]{--tint:#59c9ff}
+#training .sequence{display:flex;gap:5px;justify-content:center}
+#training .sequence-slot{background:#091526;border:1px solid #6d849e;width:min(11vw,54px);line-height:42px;font-weight:bold}
+#training .sequence-slot.now{background:var(--gold);color:#071429}
+#training .sequence-slot.done{color:var(--mint);border-color:var(--mint)}
+#training .gloves{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#training .gloves button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:1px solid currentColor;border-radius:5px;background:#17283d;color:#81d4ff;text-transform:uppercase;font-size:14px}
+#training .gloves button:nth-child(2){color:#65e5b6}
+#training .gloves button:nth-child(3){color:#ffd988}
+#training .gloves button:nth-child(4){color:#e89ba9}
+#training .gloves span{font-size:25px}
+#training .overlay:not([hidden]){position:absolute;inset:0;z-index:2;overflow:auto;padding:10% 18px;background:#060f20f5}
+#training .overlay button{display:block;margin:10px auto}
+#training .grade{width:100%;padding:22px;border-block:1px solid var(--gold);background:#101f32}
+#training .grade h3{font:27px Georgia;color:var(--gold)}
+#training .metric{text-align:left;margin:18px 0}
+#training .metric b{float:right}
+#training .metric div{height:6px;background:linear-gradient(90deg,#508fb4,#8cf3de);margin-top:7px}
+@keyframes gDoor{to{transform:translateX(var(--shift,-100%))}}
+@keyframes gEnter{from{opacity:0;transform:translateY(8px)}}
+@media(max-height:650px){
+ #training .panel{padding:7px}
+ #training .readout{padding:3px 8px 7px}
+ #training .gloves button{min-height:46px}
+ #training .banter{font-size:14px;min-height:34px}
+ #training .legend{font-size:12px}
+ #training .response{min-height:34px}
+}
+@media(max-height:475px) and (orientation:landscape){
+ #training .session{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr}
+ #training .session canvas{grid-column:1;grid-row:3}
+ #training .session .panel{grid-row:1/4;grid-column:2;align-content:center}
+ #training .machine{width: min(100%,57svh)}
+}
+@media(prefers-reduced-motion:reduce){#training *{animation:none!important}#training .vault i{display:none}}

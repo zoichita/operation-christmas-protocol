@@ -1,0 +1,89 @@
+.in-case{overflow:hidden}
+#case{--ink:#080f1b;--brass:#d5b47b;--paper:#e7dcc7;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0 0 max(30px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#18283bef,#080f1bfa 82%),var(--case-desk,none) right bottom/200% auto fixed;color:#fbf4e3;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;animation:none;color-scheme:dark}
+#case .casebar{display:flex;justify-content:space-between;align-items:center;background:#080f1bf5;border-bottom:1px solid #d5b47b60;position:sticky;top:0;z-index:10;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right),calc(50% - 340px)) 0 max(8px,env(safe-area-inset-left),calc(50% - 340px))}
+#case button,#case summary,#case label{touch-action:manipulation;cursor:pointer;min-height:46px;padding:12px 10px;line-height:1.4;scroll-margin-block:72px}
+#case button{display:block;width:100%;color:#f3dfb7}
+#case .casebar button{width:auto;font:bold 14px Arial;min-width:46px}
+#case button:focus-visible,#case summary:focus-visible{outline:3px solid #ffbc55;outline-offset:-3px}
+#case button:active{filter:brightness(1.35)}
+#case .casebody{width:min(92%,610px);margin:0 auto;text-align:center;padding:22px 0;outline:none;animation:caseIn .35s ease-out}
+#case .eyebrow,#case .prize{font:bold 12px/1.6 Arial;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+#case h2{font:clamp(29px,7vw,48px)/1.08 Georgia;margin:7px 0 18px;text-wrap:balance}
+#case p{margin:14px auto;line-height:1.55}
+#case .primary{background:linear-gradient(115deg,#ffe5a7,#c99f63);color:#161921;font-weight:bold;margin:16px auto 8px;min-height:50px;box-shadow:0 5px 30px #03091866;border:1px solid #ffe7b0}
+#case .letter,#case .paper{padding:18px;text-align:left;background:#080f1bbb;border-block:1px solid var(--brass);font:19px/1.5 Georgia}
+#case .letter p{color:#f4ede0}
+#case .paper{background:linear-gradient(118deg,#c7b492,#f4edde 48%,#dccbae);color:#251c1c;box-shadow:-5px 6px #b49b77;font:17px/1.45 Georgia}
+#case .paper :is(p,b,h3,button,.eyebrow){color:#492128}
+#case .paper h3{margin:24px 0 8px;border-bottom:1px solid}
+#case .paper details{border-bottom:1px solid #632b3844}
+#case .paper button{border:1px solid #632b38;margin-top:8px}
+#case summary{font:16px Arial}
+#case .estate,#case .fire,#case .cork{position:relative;overflow:hidden;background-image:url(../assets/investigation/world.webp);background-size:201% auto;background-position:left top}
+#case .estate{aspect-ratio:1;margin:0 auto 18px;max-width:54svh;animation:caseIn 1.2s}
+#case .estate:after,#case .fire:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/71px 83px,radial-gradient(circle,#fff6 1px,transparent 2px) 0 0/43px 53px;animation:flurry 9s linear infinite}
+#case .fire{background-position:right 15%;height:clamp(120px,24svh,260px);margin-bottom:20px}
+#case .fire:after{left:80%}
+#case .room{position:relative;margin:auto;width:min(100%,51svh);box-shadow:0 0 0 1px var(--brass),0 12px 40px #0007}
+#case .room img{display:block;width:100%;aspect-ratio:1122/1402}
+#case .pin{position:absolute;transform:translate(-50%,-50%);width:18%;height:14%;min-width:46px;padding:0;display:grid;place-items:center}
+#case .pin span{display:grid;place-items:center;background:#2314089c;width:27px;height:27px;border:1px solid #fff3cc;border-radius:50%;box-shadow:0 0 0 5px #ffcf7338,0 0 16px #fc9;font-size:19px;animation:glint 1.8s alternate infinite}
+#case .pin.seen span{animation:none;background:#132731dc;opacity:.8}
+#case .exhibit,#case .portrait{display:block;position:relative;aspect-ratio:1;background:url(../assets/investigation/proof.webp) no-repeat;background-size:201% 302%;width:min(100%,36svh);margin:auto}
+#case .portrait{background-image:url(../assets/investigation/cast.webp);background-size:405%}
+#case .sole{width:85px;max-height:210px;object-fit:contain;display:block;margin:auto}
+#case .exhibit .sole{position:absolute;right:3%;bottom:4%;height:59%;width:29%;background:#102030cc;border:1px solid var(--brass)}
+#case .memo{border-block:1px solid #d5b47b88;padding:14px 0;font:15px/1.6 monospace;color:#ffe4ae}
+#case .person,#case .sequence div{display:flex;align-items:center;gap:14px;text-align:left;font:19px Georgia;border-bottom:1px solid #d5b47b66;padding:10px 0}
+#case .person .portrait,#case .sequence :is(.portrait,.exhibit){width:23%;margin:0;flex:none}
+#case .person sub{display:block;font:14px/1.5 Arial;opacity:.85}
+#case .person b{margin-left:auto;font:14px monospace}
+#case .closeup{background:linear-gradient(90deg,#080f1b77,transparent,#080f1b77),url(../assets/investigation/world.webp) right 16%/200%;overflow:hidden}
+#case .closeup .portrait{width:min(100%,33svh);mask-image:linear-gradient(to right,transparent,#000 9% 91%,transparent)}
+#case .speech{padding:14px;background:linear-gradient(120deg,#632b3866,#080f1b);border-block:1px solid var(--brass);text-align:left;margin-bottom:12px}
+#case .speech b,#case .choice b{display:block;color:var(--gold);font: bold 15px Arial}
+#case .line{color:#fff;font:19px/1.42 Georgia;text-align:left;white-space:pre-line;padding:8px 0;min-height:82px}
+#case .choice{border-bottom:1px solid #d5b47b55;text-align:left;color:#f5eddb}
+#case .choice:before{content:'› ';color:#d5b47b}
+#case .choice:has(b):before{content:none}
+#case .compare,#case .thread{display:flex;align-items:center}
+#case .compare .exhibit,#case .thread :is(.exhibit,.portrait){width:40%;margin:0}
+#case .cork{background-position:left bottom;padding:7% 5%}
+#case .objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#case .objects button{padding:4px;background:var(--paper);color:#251b19;box-shadow:0 5px 8px #000a;transform:rotate(-2deg);font:14px Georgia}
+#case .objects button:nth-child(even){transform:rotate(3deg)}
+#case .objects .chosen{outline:4px solid #c04739}
+#case .objects .exhibit{width:100%;margin-bottom:6px}
+#case .fixedPin{position:sticky;top:calc(47px + env(safe-area-inset-top));padding:12px;background:#632b38;z-index:2}
+#case .thread i{flex:1;background:#e14d53;height:4px;box-shadow:0 0 9px #bd1329;transform-origin:left;animation:join .6s both}
+#case [role=status]{background:#632b38;padding:12px}
+#case[data-stage=slip] .portrait{animation:shock .35s both}
+#case .pause{animation:caseIn .6s 1.8s both}
+#case .sequence div{animation:caseIn .5s var(--delay) both}
+#case fieldset{margin:20px 0;min-width:0;padding:6px;border:1px solid #85604d}
+#case label{display:flex;gap:10px;align-items:center;font:16px/1.45 Arial}
+#case input{width:20px;height:20px;accent-color:#632b38;flex:none}
+.ticket{display:block;width:100%;margin:22px auto;filter:drop-shadow(0 10px 17px #0006);animation:caseIn .8s both}
+#case .prize{animation:glint 1.5s infinite alternate;font-size:16px;line-height:2}
+@keyframes join{from{transform:scaleX(0)}}
+@keyframes shock{to{transform:scale(1.37)}}
+@keyframes caseIn{from{opacity:0;transform:translateY(7px)}}
+@keyframes glint{to{filter:drop-shadow(0 0 6px #ffa953)}}
+@keyframes flurry{to{background-position:30px 166px,-20px 159px}}
+@media(min-width:740px){#case .paper,#case .letter{padding:36px}#case .casebody{padding-top:32px}#case .person .portrait{width:84px}}
+@media(prefers-reduced-motion:reduce){#case *,#case *:after{animation:none!important}}
+#case[data-stage=slip] .pause{animation-delay:2.1s}
+#case[data-stage=slip] .portrait{animation-delay:1.15s}
+#case[data-stage=slip] .pause,#case[data-stage=slip] .portrait{animation-fill-mode:both}
+#case .ticket{animation-delay:.15s}
+#case[data-stage=done] h2{text-transform:uppercase;animation:caseIn .65s both;color:#ffdead}
+#case .line:empty:after{content:"…"}
+#case .fixedPin{scroll-margin-top:72px}
+@media(min-width:740px){
+ #case .objects button{font-size:17px}
+ #case .casebody{padding-bottom:50px}
+}
+
+#case[open]{--case-desk:url(../assets/investigation/world.webp)}
+#case .case-loading{position:fixed;inset:auto 0 0;z-index:12;display:flex;align-items:center;justify-content:center;gap:12px;background:#080f1bf5;border-top:1px solid var(--brass);padding:10px 12px max(10px,env(safe-area-inset-bottom));font-size:15px}
+#case .case-loading button{width:auto;border:1px solid var(--brass)}

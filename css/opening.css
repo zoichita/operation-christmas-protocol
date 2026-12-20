@@ -1,0 +1,103 @@
+body.opening{overflow:hidden;background:black}
+.opening main,.opening header,.opening:before,.opening #snow{visibility:hidden}
+#opening{position:fixed;inset:0;z-index:5;overflow:auto;background:#030b18;color:#f5f7ff;overflow-wrap:anywhere}
+#opening:not(.connect,.transmit,.reveal){background:radial-gradient(ellipse at 50% 20%,#19395699,#030914ed 73%),url(../assets/summit.png) center/cover fixed}
+#scene{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;padding:80px 6%;text-align:center;outline:none}
+#scene>*{max-width:100%;animation:arrive .8s both}
+#tools{position:fixed;right:4%;top:14px;z-index:8}
+#volume{padding:12px;background:#03101bc9;border-radius:50%}
+#opening button{min-height:46px}
+#scene .gold{margin:24px auto 0;justify-content:center;max-width:100%;height:auto;min-height:54px;padding:10px 20px}
+#scene small{justify-content:center;line-height:1.6;margin:0 auto 24px}
+#scene h2{margin:0;font:clamp(32px,5vw,68px)/1.12 Georgia;text-shadow:0 0 30px #92d3ff50}
+#scene p{font-size:clamp(16px,1.4vw,21px)}
+#opening.connect,#opening.transmit{background:#000}
+.connect #tools{display:none}
+.connect #scene{animation:light 1.6s both;background:radial-gradient(ellipse at center,#0a1e33,black 70%)}
+.beacon{margin:0 auto 40px;width:86px;height:86px;border:1px solid #86ceff66;border-radius:50%;display:grid;place-items:center;animation:pulse 3s infinite alternate}
+.beacon svg{color:#c6eaff;width:48px;height:48px;filter:drop-shadow(0 0 14px #80bcff)}
+[data-step=silent]{margin-top:12px;color:#c4d6eb}
+.transmit #scene{background:radial-gradient(ellipse,#0c233cc9,transparent 70%)}
+.transmit small:before{content:"";width:8px;height:8px;border-radius:50%;background:#df5454;box-shadow:0 0 13px red;margin-right:12px}
+#line{font:clamp(26px,3.8vw,60px)/1.3 Georgia;max-width:24em;text-shadow:0 0 22px #acdfff61;min-height:3em;text-wrap:balance}
+.typing{transition:opacity .3s}
+.typing:after{content:"";display:inline-block;width:2px;height:.85em;background:var(--gold)}
+.out{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#skip{position:absolute;bottom:15px;right:5%;letter-spacing:1px}
+.stamp{display:inline-block;transform:rotate(-7deg);color:#ef7774;border:4px double;padding:5px 12px;font:bold 17px monospace;letter-spacing:4px;text-transform:uppercase;animation:stamp .5s both}
+#line h1{margin:auto;animation:light 1s both}
+form{width:min(100%,560px)}
+#name{background:#030b18aa;border:0;border-bottom:1px solid var(--gold);color:white;width:100%;padding:16px;margin-top:28px;font:21px Georgia;text-align:center}
+#hint{margin-top:12px;color:#d4e4f7;font-size:14px}
+:is(.file,.orders) #scene{perspective:1600px}
+#scene article{position:relative;text-align:left;width:700px;padding:clamp(18px,4vw,55px);color:#202833;background:repeating-linear-gradient(5deg,#6e471909 0 1px,transparent 1px 4px),linear-gradient(115deg,#dbceb3,#faf4e5 48%,#e0d7c3);box-shadow:-7px 5px #bfaf91,0 28px 80px #000b;animation:unfold .8s both;transform-origin:left}
+article:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#5b1720,#932838);transform-origin:left;animation:cover .95s both;z-index:1;pointer-events:none}
+.seal,.metadata{font:bold 14px/1.65 'Courier New',monospace}
+.seal{display:flex;align-items:center;gap:12px;text-transform:uppercase;border-bottom:2px solid;padding-bottom:12px;margin-bottom:25px}
+.seal svg{width:44px;height:44px;padding:6px;border:3px double;border-radius:50%}
+article .stamp{color:#9e2528;float:right;animation-delay:.9s}
+#scene article h2{font-size:38px;margin-bottom:16px}
+.metadata{border-bottom:1px solid;padding-bottom:16px}
+mark{color:transparent;background:#1a222e;user-select:none}
+#scene article p{color:inherit;font:17px/1.45 Georgia;margin:14px 0}
+#scene article button{background:#192c41;color:#ffeece}
+.reveal #scene{position:relative;overflow:hidden;justify-items:start;text-align:left;padding-left:7%}
+#scene .vista,.drift{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#scene .vista{background:linear-gradient(90deg,#030c1cec,transparent 62%),url(../assets/summit.png) 65% top/cover;animation:light 1.8s both,pan 20s infinite alternate ease-in-out}
+.vista:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 77% 10%,#c2eaff52,transparent 14%),radial-gradient(ellipse at 48% 5%,#00ffcc42,transparent 27%),radial-gradient(circle at 57% 51%,#ffb23948,transparent 17%);animation:light 4s infinite alternate}
+.drift i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px white;animation:drift 15s infinite linear}
+.drift i:nth-child(3n){animation-duration:7s;width:6px;height:6px;filter:blur(2px)}
+.drift i:nth-child(5n){background:#ffde85;box-shadow:0 0 12px orange;animation-direction:reverse;animation-duration:23s}
+#scene .hero{position:relative;animation:arrive 1.5s .55s both}
+#scene .hero button{margin-left:0;animation:pulse 2s infinite alternate}
+.complete h2{text-transform:uppercase}
+#scene .medal{border-block:1px solid #ffda9088;padding:18px;animation:arrive .7s .9s both;background:linear-gradient(90deg,transparent,#ffd88521,transparent)}
+.medal svg{margin:0 auto 8px;color:var(--gold)}
+.medal b{font:25px/1.5 Georgia}
+dialog,.hero p{overflow-wrap:anywhere}
+#panel small{display:block}
+output{z-index:9;pointer-events:none}
+@keyframes cover{to{transform:rotateY(-100deg);visibility:hidden}}
+@keyframes unfold{from{transform:rotateY(35deg);opacity:0}}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(1.35)}}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+@keyframes light{from{opacity:0}}
+@keyframes pan{to{transform:scale(1.05)}}
+@keyframes drift{from{transform:translate(0,-2vh)}to{transform:translate(-9vw,110vh)}}
+@keyframes pulse{to{filter:drop-shadow(0 0 13px #ffe4a47d) brightness(1.15)}}
+@media(max-width:850px){
+ #scene .vista{background:linear-gradient(transparent 25%,#040c1bde 66%,#040c1b),url(../assets/summit.png) 77% top/auto 74% no-repeat}
+ .reveal #scene{justify-items:center;text-align:center;padding:0 4% 24px}
+ #scene .hero{padding:40svh 0 24px}
+ #scene .hero button{margin:auto}
+ #scene small{font-size:12px;letter-spacing:2px}
+}
+@media(max-width:540px){
+ article .stamp{float:none;margin-bottom:18px}
+ #scene .gold{gap:4px;letter-spacing:1px}
+ #scene .gold span{margin-left:8px}
+ #path{grid-template-columns:repeat(3,minmax(0,1fr))}
+ strong{letter-spacing:0;font-size:clamp(8px,2.4vw,10px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ article:before,.drift{display:none}
+}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gold:focus-visible{box-shadow:inset 0 0 0 4px #729dd0}
+#opening:empty{background:#000}
+#opening.connect{animation:light 1s both}
+#scene .typing{overflow-wrap:normal}
+#opening:is(.file,.orders){overflow-x:hidden}
+@media(max-height:460px){
+ #skip{position:fixed;bottom:0;background:#020918ed}
+ .transmit #scene{padding:52px 5%}
+}
+
+.aliases{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.aliases button{border:1px solid #7694ad;color:#dbeaff;padding:0 12px;min-width:64px}
+.aliases button:active,.aliases button:focus-visible{border-color:var(--gold);color:var(--gold)}
+#scene article .back{display:block;background:transparent;color:#192c41;margin:10px auto 0;text-decoration:underline}
+#scene article .back:focus-visible{outline-color:#192c41}
+#opening button{touch-action:manipulation}
