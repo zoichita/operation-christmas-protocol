@@ -90,3 +90,41 @@ body.in-hunt{overflow:hidden}
 #hunt .warm .page6{isolation:isolate}
 #hunt .bar6:empty{border:0}
 #hunt [data-f=dark],#hunt [data-f=letter]{color:#ffebbe;background:#501a28;border-color:#d6b982}
+
+/* Classified chronicles */
+#hunt .archive6{border:3px double #b6884a;padding:6px; background:repeating-linear-gradient(5deg,#8b5a2208 0 1px,transparent 1px 5px),linear-gradient(115deg,#faedd2,#dbc090)}
+#hunt .archive6 button{font:600 16px/1.38 Georgia;padding:11px 8px;text-wrap:pretty}
+#hunt .archive6 button:disabled{opacity:.64;background:#79562918}
+#hunt .archive6 mark{text-transform:uppercase;border-radius:2px;color:#fff4d2;padding:1px 2px}
+#hunt .rampart6{background:repeating-linear-gradient(90deg,#765136 0 9px,transparent 9px 16px) top/100% 5px no-repeat;border-bottom:3px double #765136;color:#8b2530;padding-top:5px}
+#hunt p.tip6{font-size:14px;color:#dbcbaf}
+#hunt .dispatch6{border-block:1px solid var(--line);padding:13px 4px;color:#ffe1a7;font:italic 17px/1.45 Georgia;background:#c5933610}
+#hunt .legend6{font:bold 13px/1.6 Arial;color:#ffda90}
+#hunt .legend6 span{color:#abdfff;margin-left:10px}
+#hunt .dial6 .decoder{width:min(100%,390px);touch-action:none;user-select:none;cursor:grab;font:700 21px Arial;margin:7px auto;filter:drop-shadow(0 6px 6px #0007)}
+#hunt .decoder:active{cursor:grabbing}
+#hunt .dial6 .line{max-width:390px}
+#hunt .code6{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+#hunt .code6 button{width:clamp(44px,11vw,50px);margin:0;font:700 19px Georgia}
+#hunt .pair6{display:block;color:var(--gold);margin:12px auto;min-height:26px}
+#hunt #answer6{font:700 23px monospace;letter-spacing:.24em;scroll-margin:64px}
+/* Keep the submit target stationary when the keyboard releases focus. */
+#hunt .page6:has(#answer6){padding-bottom:clamp(72px,24vh,180px)}
+@media (orientation:landscape) and (min-width:560px){
+ #hunt section:has(.dial6){max-width:860px}
+ #hunt .dial6{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+ #hunt .dial6 .decoder{width:min(100%,max(216px,65dvh),380px)}
+}
+
+
+#hunt .dial6{container-type:inline-size}
+#hunt .dial6 .decoder{scroll-margin-top:50px}
+@container (max-width:331px){
+ #hunt .code6{max-width:204px;margin:auto}
+}
+@media (orientation:landscape) and (min-width:560px){
+ #hunt .code6{max-width:224px;margin:auto}
+ #hunt .dial6 .decoder{max-width:calc(100dvh - 54px)}
+}
+
+

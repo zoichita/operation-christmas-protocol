@@ -1,15 +1,24 @@
 LastFile.games=(()=>{
- const records=[[3,'Winter ','T','ransport'],[1,'','A','lpine Supplies'],[5,'Classified ','C','argo'],[2,'','T','actical Equipment'],[4,'Emergency ','I','nventory']];
+ // Stable shuffled IDs keep partially assembled sequences valid across reloads.
+ const records=[
+   ['Annie is revealed as the Female ','T','itan in Stohess.'],
+   ['The Colossal Titan breaches the outer g','a','te of Shiganshina.'],
+   ['Eren and the Scouts reach the o','c','ean.'],
+   ['Eren transforms into a ','T','itan during the Battle of Trost.'],
+   ["The Scouts discover the truth about the outs",'i',"de world in Grisha's basement."]
+ ];
+ const chronology=[1,3,0,4,2];
+ const letter=id=>records[id][1].toUpperCase();
  const names=['Kael','Drakon','Zenith'],skills=['Speed','Strength','Control'],pieces=['WARD','RO','BE'];
  const symbols=['Circle','Triangle','Square','Diamond','Star'],glyphs=['●','▲','■','◆','★'],colors=['#86caff','#ffd88a','#ff9297','#6cede0','#d3acff'];
  const signals=[[0,1,2,0],[3,0,4,1,2]];
  const grid=['QRSAD','·KITF','GMPCL','ONEHV','UXYZW'],directions=['North','East','South','West'],route=[1,1,1,2,2,3,3];
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ',message='GJIWTTR';
  const decode=n=>[...message].map(c=>alphabet[(alphabet.indexOf(c)-n+26)%26]).join('');
- const init=()=>({tiles:[],match:[-1,-1,-1],selected:-1,matched:false,round:0,path:[5],rotation:0,hints:0,static:false});
+ const init=()=>({edition:11,answer:"",pair:-1,tiles:[],match:[-1,-1,-1],selected:-1,matched:false,round:0,path:[5],rotation:0,hints:0,static:false});
  function valid(p,i){
    const int=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
-   return p&&int(p.round,2)&&int(p.rotation,26)&&int(p.hints,10000)&&Array.isArray(p.match)&&p.match.length===3&&
+   return p&&(p.edition!==11||i!==4||typeof p.answer==="string"&&/^[a-zA-Z]{0,7}$/.test(p.answer)&&(p.pair===-1||int(p.pair,7)))&&int(p.round,2)&&int(p.rotation,26)&&int(p.hints,10000)&&Array.isArray(p.match)&&p.match.length===3&&
     p.match.every(x=>x===-1||int(x,3))&&(!p.matched||p.match.every((x,j)=>x===j))&&
     Array.isArray(p.path)&&p.path.length>0&&p.path.length<=8&&p.path.every((v,j)=>v===[5,6,7,8,13,18,17,16][j])&&
     Array.isArray(p.tiles)&&p.tiles.every(x=>int(x,i===1?3:5))&&p.tiles.length<=[5,3,signals[p.round].length,0,0][i]&&
@@ -17,25 +26,63 @@ LastFile.games=(()=>{
  }
  const symbol=n=>`<span style="color:${colors[n]}" aria-hidden="true">${glyphs[n]}</span> ${symbols[n]}`;
  const face=n=>`<i style="background-position:${(n+1)%2*100}% ${Math.floor((n+1)/2)*100}%"></i>${names[n]}`;
- function wheel(n){
+ function wheel(n,pair){
+   const selected=alphabet.indexOf(message[pair]);
+   const angle=i=>i*360/26;
    function ring(r,offset){
-     return [...alphabet].map((c,i)=>`<text transform="rotate(${(i+offset)*360/26})" y="-${r}" text-anchor="middle" dominant-baseline="central">${c}</text>`).join('');
+     return [...alphabet].map((c,i)=>{
+       const pos=(i+offset)%26,a=angle(pos);
+       const active=pos===selected;
+       return (active?`<circle transform="rotate(${a})" cy="-${r}" r="16" fill="#9d3037" stroke="#ffe6aa"/>`:'')+
+         `<text transform="rotate(${a}) translate(0 -${r}) rotate(${-a})" text-anchor="middle" dominant-baseline="central" ${active?'fill="white"':''}>${c}</text>`;
+     }).join('');
    }
-   return `<svg class="decoder" viewBox="-200 -200 400 400" aria-label="Fixed outer alphabet, inner alphabet rotated ${n} steps">
-    <defs><linearGradient id="brass6" x2="95%" y2="65%"><stop stop-color="#805022"/><stop offset=".3" stop-color="#ffe2a0"/><stop offset=".65" stop-color="#be8840"/><stop offset="1" stop-color="#f8d689"/></linearGradient></defs>
-    <image href="assets/wilderness/wheel.svg" x="-200" y="-200" width="400" height="400"/>
-    <circle r="157" fill="none" stroke="url(#brass6)" stroke-width="37"/>
-    <circle r="112" fill="none" stroke="#101c2c" stroke-width="32"/>
-    <g fill="#301c0e">${ring(156,0)}</g><g fill="#ffdf98">${ring(112,n)}</g>
-    <path d="M-9-180L0-171 9-180Z" fill="#aa2232"/></svg>`;
+   const spokes=Array.from({length:26},(_,j)=>`<path transform="rotate(${angle(j+.5)})" d="M0 -191V-105"/>`).join('');
+   const snow=Array.from({length:6},(_,j)=>`<path transform="rotate(${j*60})" d="M0 0V-57M-15 -44L0 -31 15 -44M-9 -54L0 -46 9 -54"/>`).join('');
+   return `<defs><linearGradient id="brass6" x2="95%" y2="65%"><stop stop-color="#946029"/><stop offset=".32" stop-color="#ffe6ab"/><stop offset=".7" stop-color="#c89147"/><stop offset="1" stop-color="#ffe4a8"/></linearGradient></defs>
+    <circle r="197" fill="#091a2b" stroke="url(#brass6)" stroke-width="4"/>
+    <circle r="169" fill="none" stroke="url(#brass6)" stroke-width="42"/>
+    <circle r="125" fill="none" stroke="#17334b" stroke-width="40"/>
+    <g stroke="#765533" opacity=".55">${spokes}</g>
+    <circle r="101" fill="none" stroke="#d3ae71" stroke-width="2"/>
+    <circle r="86" fill="none" stroke="#68859b" stroke-dasharray="2 6"/>
+    <g stroke="#a9d8ee" stroke-width="3" fill="none">${snow}</g>
+    <circle r="9" fill="url(#brass6)"/>
+    <g fill="#321e0c">${ring(169,0)}</g><g fill="#fff3cd">${ring(125,n)}</g>
+    <path transform="rotate(${angle(n)})" d="M-10 -88L0 -108 10 -88Z" fill="#df4951" stroke="#ffdaa0" stroke-width="2"/>`;
  }
+ function cipher(p,b,main){
+   const n=p.rotation;
+   return `<div class="dispatch6">Five missions conquered.<br>Five artefacts recovered.<br>The number of your victories is the key.<br>Turn the wheel and uncover what remains hidden.</div>
+    <p>Turn the inner A clockwise by the key. Start at zero and count one step per letter.</p>
+    <div class="dial6"><div>
+    <div class="legend6">Outer · Encrypted <span>Inner · Decoded</span></div>
+    <svg class="decoder" viewBox="-200 -200 400 400" aria-label="Drag to turn the inner alphabet">${wheel(n,p.pair)}</svg>
+    ${rowControls()}
+    </div><div>
+    <p>Tap a letter below. Find it on the outer ring, then read the inner letter directly beside it.</p>
+    <div class="code6">${[...message].map((c,j)=>b('pair:'+j,c,p.pair===j?'chosen':'')).join('')}</div>
+    <div class="pair6" role="status">${pairLabel(p)}</div>
+    <label>Decoded message<input id="answer6" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="7 letters"></label>
+    ${main('check','Confirm decryption')}</div></div>`;
+   function rowControls(){
+     return '<div class="line">'+b('left','↶ Left')+'<strong id="shift6">Shift '+n+'<br>A ↔ '+alphabet[n]+'</strong>'+b('right','Right ↷')+'</div>';
+   }
+ }
+ function pairLabel(p){
+   return p.pair>=0?message[p.pair]+' → '+decode(p.rotation)[p.pair]:'Select a letter to inspect a pair';
+ }
+
  function render(i,p,b,main){
    const t=p.tiles,seq=signals[p.round];
    const row=html=>'<div class="line">'+html+'</div>';
    const tiles=(length,show)=>row(Array.from({length},(_,j)=>b('remove:'+j,j<t.length?show(t[j]):'—','tile',j>=t.length)).join(''));
    const confirm=(off=false)=>row(b('clear','Clear')+main('check','Confirm',off));
    switch(i){
-    case 0:return '<p>Recover the marked letters in shipment priority order. Tap a tile to remove it.</p><div class="manifest">'+records.map(([num,a,c,d],j)=>b('pick:'+j,'0'+num+'　'+a+'<mark>'+c+'</mark>'+d,'',t.includes(j))).join('')+'</div>'+tiles(5,n=>records[n][2])+confirm(t.length!==5);
+    case 0:return '<p>Five events changed humanity&#39;s fate. Restore their chronological order, from earliest to latest, and recover the hidden coordinates.</p>'+
+      '<div class="manifest archive6"><div class="rampart6" aria-hidden="true">◆</div>'+
+      records.map(([a,c,d],j)=>b('pick:'+j,a+'<mark>'+c+'</mark>'+d,'',t.includes(j))).join('')+'</div>'+
+      '<p class="tip6">Tap a card to add it. Tap a letter to remove it.</p>'+tiles(5,letter)+confirm(t.length!==5);
     case 1:return !p.matched?'<p>Choose a warrior, then assign a trait. Match all three.</p>'+row([2,0,1].map(n=>b('select:'+n,face(n)+'<em>'+(skills[p.match[n]]||'—')+'</em>',p.selected===n?'chosen':'')).join(''))+
       row([1,2,0].map(n=>b('skill:'+n,skills[n])).join(''))+main('check','Verify matches'):
       '<p>Tap the warriors in the order you defeated them.</p>'+row([1,2,0].map(n=>b('pick:'+n,face(n)+'<em>'+pieces[n]+'</em>','',t.includes(n))).join(''))+
@@ -46,7 +93,7 @@ LastFile.games=(()=>{
       tiles(seq.length,n=>glyphs[n])+'<div class="keys">'+symbols.map((s,n)=>b('pick:'+n,symbol(n))).join('')+'</div>'+confirm(t.length!==seq.length);
     case 3:return '<p>↑ North · From the origin, travel three sectors east, two south, then two west.</p><div class="chart">'+[...grid.join('')].map((c,j)=>`<span class="${p.path.at(-1)===j?'here':p.path.includes(j)?'visited':''}">${j===5?'Start':p.path.includes(j)?c:'·'}</span>`).join('')+'</div><p>Recovered · '+p.path.slice(1).map(j=>grid.join('')[j]).join(' ')+'</p>'+
       row(directions.map((d,j)=>b('move:'+j,d)).join(''))+b('clear','Reset route')+main('check','Verify route',p.path.length!==8);
-    case 4:return '<p>Five victories. Five artefacts. One final rotation.</p>'+wheel(p.rotation)+'<div class="readout">'+message+' → '+decode(p.rotation)+'</div>'+row(b('left','↶ Left')+'<strong>Shift '+p.rotation+'</strong>'+b('right','Right ↷'))+main('check','Confirm decryption');
+    case 4:return cipher(p,b,main);
    }
  }
  function act(i,p,key,n){
@@ -69,9 +116,10 @@ LastFile.games=(()=>{
       if(n!==route[p.path.length-1])return 'Off route. Check the log and retry here.';
       p.path.push(next);break;
     }
+    case 'pair':p.pair=n;break;
     case 'left':case 'right':p.rotation=(p.rotation+(key==='right'?1:25))%26;break;
     case 'check':
-      if(i===0&&t.map(j=>records[j][2]).join('')===LastFile.places[i])return true;
+      if(i===0&&t.length===5&&chronology.every((id,k)=>t[k]===id))return true;
       if(i===1){
         if(!p.matched){
           if(!p.match.every((v,j)=>v===j))return 'Check the warrior traits.';
@@ -86,10 +134,14 @@ LastFile.games=(()=>{
         p.round=1;return 'LIVING recovered. Play the second signal.';
       }
       if(i===3&&p.path.slice(1).map(j=>grid.join('')[j]).join('')===LastFile.places[i])return true;
-      if(i===4&&decode(p.rotation)===LastFile.places[i])return true;
+      if(i===4){
+        if(p.rotation!==5)return 'Check the key and realign the inner A.';
+        if(p.answer.toUpperCase()===decode(p.rotation))return true;
+        return 'Check all seven letters from the inner ring.';
+      }
       return 'Not quite. Adjust your answer and try again.';
    }
    return '';
  }
- return {init,valid,signals,symbol,render,act,decode,route,directions};
+ return {pairLabel,wheel,init,valid,signals,symbol,render,act,decode,route,directions};
 })();

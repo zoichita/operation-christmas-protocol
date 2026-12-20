@@ -56,6 +56,16 @@ function packageDigest4(value){
      s.finished=s.reward=s.revealed=s.authorised=false;
      if(!['opening','radio','desk','file','puzzle','clue','auth','recovered'].includes(s.stage)||s.stage==='recovered'&&!s.count)s.stage='desk';
      if(!G.valid(s.puzzle,s.count)){s.puzzle=G.init();s.solved=false;s.stage='desk'}
+     // Preserve an already earned legacy clue, including either order of the old T tiles.
+     if((s.count===0||s.count===4)&&s.puzzle.edition!==11){
+       const old=s.puzzle;
+       const earned=s.solved&&(s.count===0?['1,0,3,4,2','1,3,0,4,2'].includes(old.tiles.join()):old.rotation===5);
+       s.puzzle=G.init();
+       if(earned){
+         if(s.count===0)s.puzzle.tiles=[1,3,0,4,2];
+         else Object.assign(s.puzzle,{rotation:5,answer:D.places[4]});
+       }
+     }
      if(s.stage==='recovered'){s.activated=false;s.searching=false;s.solved=false}
      if(s.solved){
        const test=JSON.parse(JSON.stringify(s.puzzle));
@@ -102,11 +112,11 @@ function packageDigest4(value){
     case 'puzzle':{
       const hints=D.hints[i],level=puzzle.hints;
       const hint=level?hints[Math.min(level,hints.length)-1]+(i===3&&level>=3&&puzzle.path.length<8?' Next · '+G.directions[G.route[puzzle.path.length-1]]:''):'';
-      return head((practice?'Practice':'Treasure 0'+(i+1))+' · '+D.items[i],D.titles[i])+(hint?p(hint):'')+G.render(i,puzzle,b,main);
+      return head((practice?'Practice':'Treasure 0'+(i+1))+' · '+(i===0?'CLASSIFIED CHRONICLES':D.items[i]),D.titles[i])+(hint?p(hint):'')+G.render(i,puzzle,b,main);
     }
     case 'clue':case 'auth':case 'review':{
       const j=review>=0?review:i;
-      return head(j===4?'Final location decrypted':'Location decrypted',D.places[j])+p(D.clues[j])+
+      return head(j===4?'TRANSMISSION DECRYPTED':'Location decrypted',D.places[j])+p(D.clues[j])+
        (practice?main('replays','Back to practice'):review>=0?p('Recovered · Keep sealed')+main('desk','Return to desk'):
         p('Search this location only if safely accessible. Bring the package back sealed.')+
         (stage==='clue'?main('auth','I found the package'):
@@ -148,6 +158,8 @@ function packageDigest4(value){
    const controls=paused?'':b('pause','Ⅱ Pause')+(practice?b('replays','Practice'):deskBack?b('desk','Desk'):b('exit','Exit'))+
      (stage==='puzzle'?b('hint','Hint'):r.finished&&stage!=='done'?b('done','End'):'')+b('mute',player.muted?'Sound off':'Sound on');
    root.innerHTML='<section><div class="bar6">'+controls+'</div><div class="page6" tabindex="-1">'+(note&&!paused?'<div role="alert">'+note+'</div>':'')+content()+'</div></section>';
+   const field=root.querySelector('#answer6');
+   if(field)field.value=puzzle.answer;
    root.querySelector('.page6').focus({preventScroll:true});root.scrollTop=keep?scroll:0;
    music();if(cue&&!paused)sound.play(cue);
    if(paused)return;
@@ -184,6 +196,64 @@ function packageDigest4(value){
    }
    pulse();
  }
+ root.addEventListener('input',e=>{
+   if(e.target.id!=='answer6')return;
+   puzzle.answer=e.target.value=e.target.value.replace(/[^a-z]/gi,'').toUpperCase().slice(0,7);
+   if(!practice)save();
+ });
+ root.addEventListener('keydown',e=>{
+   if(e.target.id==='answer6'&&e.key==='Enter'){
+     e.preventDefault();root.querySelector('[data-f=check]').click();
+   }
+ });
+ function revealField(){
+   const field=root.querySelector('#answer6');
+   if(field&&field===document.activeElement)field.scrollIntoView({block:'center'});
+ }
+ root.addEventListener('focusin',e=>{if(e.target.id==='answer6')requestAnimationFrame(revealField)});
+ window.visualViewport?.addEventListener('resize',revealField);
+ // Some touch browsers suppress the click immediately following a wheel drag.
+ // Pair inspection is idempotent and never writes to the answer field.
+ function inspectPair(button){
+   if(busy||paused||stage!=='puzzle'||i!==4)return;
+   const n=Number(button.dataset.f.split(':')[1]);
+   if(puzzle.pair===n)return;
+   puzzle.pair=n;
+   root.querySelector('.decoder').innerHTML=G.wheel(puzzle.rotation,n);
+   root.querySelector('.pair6').textContent=G.pairLabel(puzzle);
+   for(const el of root.querySelectorAll('.code6 button'))el.classList.toggle('chosen',el===button);
+   if(!practice)save();
+ }
+ root.addEventListener('pointerup',e=>{
+   const button=e.target.closest('.code6 button');
+   if(button&&e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)===button)inspectPair(button);
+ });
+ let drag=null;
+ const bearing=(e,d)=>Math.atan2(e.clientY-d.y,e.clientX-d.x);
+ root.addEventListener('pointerdown',e=>{
+   const svg=e.target.closest('.decoder');
+   if(!svg||!e.isPrimary||e.button!==0)return;
+   const box=svg.getBoundingClientRect();
+   const d={x:box.left+box.width/2,y:box.top+box.height/2,id:e.pointerId,svg,start:puzzle.rotation};
+   if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<box.width*.1)return;
+   svg.setPointerCapture(d.id);d.angle=bearing(e,d);drag=d;
+ });
+ root.addEventListener('pointermove',e=>{
+   const d=drag;
+   if(!d||d.id!==e.pointerId||!d.svg.isConnected||paused)return;
+   const steps=Math.round((bearing(e,d)-d.angle)*13/Math.PI);
+   const shift=(d.start+steps+26)%26;
+   if(shift===puzzle.rotation)return;
+   puzzle.rotation=shift;
+   d.svg.innerHTML=G.wheel(shift,puzzle.pair);
+   root.querySelector('#shift6').innerHTML='Shift '+shift+'<br>A ↔ '+String.fromCharCode(65+shift);
+   root.querySelector('.pair6').textContent=G.pairLabel(puzzle);
+   if(!practice)save();
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(type,e=>{
+   if(drag?.id===e.pointerId)drag=null;
+ });
+
  root.addEventListener('submit',async e=>{
    e.preventDefault();
    if(busy||paused||practice||stage!=='auth'||!r.solved||r.count!==i||i>=5)return;
@@ -229,6 +299,7 @@ function packageDigest4(value){
     case 'practice':if(!r.finished)return;practice=true;i=n;puzzle=G.init();puzzle.static=still();go('puzzle');return;
     case 'done':case 'replays':practice=false;i=r.count;puzzle=r.puzzle;go(key);return;
     case 'play':case 'slow':signal(key==='slow');return;
+    case 'pair':inspectPair(el);return;
     case 'hint':puzzle.hints=Math.min(99,puzzle.hints+1);if(!practice)r.hintLog[i]=puzzle.hints;if(i===2&&puzzle.hints>=3)puzzle.static=true;go('puzzle');return;
     case 'radio':go('radio','link');return;
     default:
